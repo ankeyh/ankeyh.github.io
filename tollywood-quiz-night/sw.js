@@ -1,4 +1,4 @@
-const CACHE = 'tqn-v5';
+const CACHE = 'tqn-v6';
 const ASSETS = ['./', 'index.html', 'styles.css?v=4', 'app.js?v=4', 'manifest.json', 'icon.svg', 'data/decks.json'];
 
 self.addEventListener('install', e => {
