@@ -3,7 +3,7 @@
   "slug": "tollywood-1",
   "name": "Tollywood Quiz Night 1",
   "group": "tollywood",
-  "tagline": "180 questions · films from 2000 to latest",
+  "tagline": "Films from 2000 to latest",
   "count": 180,
   "difficulty": {
    "easy": 62,
@@ -42,7 +42,7 @@
   "slug": "tollywood-2",
   "name": "Tollywood Quiz Night 2",
   "group": "tollywood",
-  "tagline": "270 fresh questions · director & music trivia",
+  "tagline": "Director & music trivia",
   "count": 270,
   "difficulty": {
    "easy": 90,
@@ -81,7 +81,7 @@
   "slug": "tollywood-3",
   "name": "Tollywood Quiz Night 3",
   "group": "tollywood",
-  "tagline": "270 harder questions · lesser-known films, 1990–2026",
+  "tagline": "Lesser-known films, 1990–2026",
   "count": 270,
   "difficulty": {
    "easy": 54,
@@ -120,7 +120,7 @@
   "slug": "tollywood-4",
   "name": "Tollywood Quiz Night 4",
   "group": "tollywood",
-  "tagline": "180 easy-to-medium questions · mainstream hits",
+  "tagline": "Mainstream hits",
   "count": 180,
   "difficulty": {
    "easy": 90,
@@ -191,7 +191,7 @@
   "slug": "gk-2",
   "name": "General Knowledge 2",
   "group": "more",
-  "tagline": "100 questions · maths & science included",
+  "tagline": "Maths & science included",
   "count": 100,
   "difficulty": {
    "easy": 50,
@@ -229,7 +229,7 @@
   "slug": "gk-3",
   "name": "General Knowledge 3",
   "group": "more",
-  "tagline": "150 questions · easy, medium & hard",
+  "tagline": "Easy, medium & hard",
   "count": 150,
   "difficulty": {
    "easy": 50,
@@ -268,7 +268,7 @@
   "slug": "gk-4",
   "name": "General Knowledge 4",
   "group": "more",
-  "tagline": "150 questions · easy, medium & hard",
+  "tagline": "Easy, medium & hard",
   "count": 150,
   "difficulty": {
    "easy": 50,
@@ -345,7 +345,7 @@
   "slug": "hollywood",
   "name": "Hollywood Quiz",
   "group": "more",
-  "tagline": "150 easy-to-medium questions · classics to latest",
+  "tagline": "Classics to latest",
   "count": 150,
   "difficulty": {
    "easy": 75,

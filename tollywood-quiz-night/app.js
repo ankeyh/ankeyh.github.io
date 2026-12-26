@@ -56,7 +56,6 @@ async function loadHome() {
         <h3>${esc(d.name)}</h3>
         <p class="tagline">${esc(d.tagline)}</p>
         <div class="meta">
-          <span class="chip">${d.count} questions</span>
           <span class="chip plain">${diffs}</span>
           <span class="chip plain">${d.rounds.length} rounds</span>
         </div>
@@ -155,7 +154,7 @@ async function openCustom() {
   const renderRounds = () => {
     $('roundGroups').innerHTML = [...setup.categories].map(cat => `
       <p class="setup-group-label">${CATEGORIES[cat].name} rounds</p>
-      ${chipRow('rounds-' + cat, CATEGORIES[cat].rounds.map(r => ({ value: r, label: `${ROUND_NAMES[r]} · ${roundCounts[r] || 0}` })), setup.rounds, true)}`
+      ${chipRow('rounds-' + cat, CATEGORIES[cat].rounds.map(r => ({ value: r, label: ROUND_NAMES[r] })), setup.rounds, true)}`
     ).join('');
     for (const cat of setup.categories)
       bindChips('rounds-' + cat, setup.rounds, true, updateSetupCount);
@@ -179,7 +178,7 @@ async function openPreset(slug) {
   $('setupBody').innerHTML = `
   <div class="setup-card">
     <p class="setup-group-label">Rounds</p>
-    ${chipRow('presetRounds', setup.preset.rounds.map(r => ({ value: r.key, label: `${r.name} · ${r.count}` })), setup.rounds, true)}
+    ${chipRow('presetRounds', setup.preset.rounds.map(r => ({ value: r.key, label: r.name })), setup.rounds, true)}
   </div>` + commonSetupHTML();
   bindChips('presetRounds', setup.rounds, true, updateSetupCount);
   bindCommon();
@@ -200,7 +199,7 @@ function updateSetupCount() {
   const play = setup.count === 'all' ? n : Math.min(setup.count, n);
   $('setupCount').textContent = n === 0
     ? 'No questions match — widen your picks'
-    : `${n} questions match · playing ${play}`;
+    : `Playing ${play} questions`;
   $('startBtn').disabled = n === 0;
 }
 
