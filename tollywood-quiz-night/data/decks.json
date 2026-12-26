@@ -1,0 +1,382 @@
+[
+ {
+  "slug": "tollywood-1",
+  "name": "Tollywood Quiz Night 1",
+  "group": "tollywood",
+  "tagline": "180 questions · films from 2000 to latest",
+  "count": 180,
+  "difficulty": {
+   "easy": 62,
+   "medium": 72,
+   "hard": 46
+  },
+  "rounds": [
+   {
+    "key": "cast",
+    "name": "Cast",
+    "count": 40
+   },
+   {
+    "key": "unscramble",
+    "name": "Unscramble",
+    "count": 30
+   },
+   {
+    "key": "song-dialogue",
+    "name": "Song & Dialogue",
+    "count": 40
+   },
+   {
+    "key": "plot",
+    "name": "Plot",
+    "count": 30
+   },
+   {
+    "key": "trivia",
+    "name": "Trivia",
+    "count": 40
+   }
+  ]
+ },
+ {
+  "slug": "tollywood-2",
+  "name": "Tollywood Quiz Night 2",
+  "group": "tollywood",
+  "tagline": "270 fresh questions · director & music trivia",
+  "count": 270,
+  "difficulty": {
+   "easy": 90,
+   "medium": 108,
+   "hard": 72
+  },
+  "rounds": [
+   {
+    "key": "cast",
+    "name": "Cast",
+    "count": 60
+   },
+   {
+    "key": "unscramble",
+    "name": "Unscramble",
+    "count": 45
+   },
+   {
+    "key": "song-dialogue",
+    "name": "Song & Dialogue",
+    "count": 60
+   },
+   {
+    "key": "plot",
+    "name": "Plot",
+    "count": 45
+   },
+   {
+    "key": "trivia",
+    "name": "Trivia",
+    "count": 60
+   }
+  ]
+ },
+ {
+  "slug": "tollywood-3",
+  "name": "Tollywood Quiz Night 3",
+  "group": "tollywood",
+  "tagline": "270 harder questions · lesser-known films, 1990–2026",
+  "count": 270,
+  "difficulty": {
+   "easy": 54,
+   "medium": 108,
+   "hard": 108
+  },
+  "rounds": [
+   {
+    "key": "cast",
+    "name": "Cast",
+    "count": 60
+   },
+   {
+    "key": "unscramble",
+    "name": "Unscramble",
+    "count": 45
+   },
+   {
+    "key": "song-dialogue",
+    "name": "Song & Dialogue",
+    "count": 60
+   },
+   {
+    "key": "plot",
+    "name": "Plot",
+    "count": 45
+   },
+   {
+    "key": "trivia",
+    "name": "Trivia",
+    "count": 60
+   }
+  ]
+ },
+ {
+  "slug": "tollywood-4",
+  "name": "Tollywood Quiz Night 4",
+  "group": "tollywood",
+  "tagline": "180 easy-to-medium questions · mainstream hits",
+  "count": 180,
+  "difficulty": {
+   "easy": 90,
+   "medium": 90
+  },
+  "rounds": [
+   {
+    "key": "cast",
+    "name": "Cast",
+    "count": 40
+   },
+   {
+    "key": "unscramble",
+    "name": "Unscramble",
+    "count": 30
+   },
+   {
+    "key": "song-dialogue",
+    "name": "Song & Dialogue",
+    "count": 40
+   },
+   {
+    "key": "plot",
+    "name": "Plot",
+    "count": 30
+   },
+   {
+    "key": "trivia",
+    "name": "Trivia",
+    "count": 40
+   }
+  ]
+ },
+ {
+  "slug": "gk-1",
+  "name": "General Knowledge 1",
+  "group": "more",
+  "tagline": "100 easy-to-normal questions",
+  "count": 100,
+  "difficulty": {
+   "easy": 52,
+   "medium": 48
+  },
+  "rounds": [
+   {
+    "key": "science-nature",
+    "name": "Science & Nature",
+    "count": 25
+   },
+   {
+    "key": "history-geography",
+    "name": "History & Geography",
+    "count": 25
+   },
+   {
+    "key": "sports-movies-music",
+    "name": "Sports, Movies & Music",
+    "count": 25
+   },
+   {
+    "key": "india-everyday",
+    "name": "India & Everyday World",
+    "count": 25
+   }
+  ]
+ },
+ {
+  "slug": "gk-2",
+  "name": "General Knowledge 2",
+  "group": "more",
+  "tagline": "100 questions · maths & science included",
+  "count": 100,
+  "difficulty": {
+   "easy": 50,
+   "medium": 50
+  },
+  "rounds": [
+   {
+    "key": "maths",
+    "name": "Maths",
+    "count": 20
+   },
+   {
+    "key": "science",
+    "name": "Science",
+    "count": 20
+   },
+   {
+    "key": "history-geography",
+    "name": "History & Geography",
+    "count": 20
+   },
+   {
+    "key": "sports-movies-music",
+    "name": "Sports, Movies & Music",
+    "count": 20
+   },
+   {
+    "key": "india-everyday",
+    "name": "India & Everyday World",
+    "count": 20
+   }
+  ]
+ },
+ {
+  "slug": "gk-3",
+  "name": "General Knowledge 3",
+  "group": "more",
+  "tagline": "150 questions · easy, medium & hard",
+  "count": 150,
+  "difficulty": {
+   "easy": 50,
+   "medium": 50,
+   "hard": 50
+  },
+  "rounds": [
+   {
+    "key": "maths",
+    "name": "Maths",
+    "count": 30
+   },
+   {
+    "key": "science",
+    "name": "Science",
+    "count": 30
+   },
+   {
+    "key": "history-geography",
+    "name": "History & Geography",
+    "count": 30
+   },
+   {
+    "key": "sports-movies-music",
+    "name": "Sports, Movies & Music",
+    "count": 30
+   },
+   {
+    "key": "india-everyday",
+    "name": "India & Everyday World",
+    "count": 30
+   }
+  ]
+ },
+ {
+  "slug": "gk-4",
+  "name": "General Knowledge 4",
+  "group": "more",
+  "tagline": "150 questions · easy, medium & hard",
+  "count": 150,
+  "difficulty": {
+   "easy": 50,
+   "medium": 50,
+   "hard": 50
+  },
+  "rounds": [
+   {
+    "key": "maths",
+    "name": "Maths",
+    "count": 30
+   },
+   {
+    "key": "science",
+    "name": "Science",
+    "count": 30
+   },
+   {
+    "key": "history-geography",
+    "name": "History & Geography",
+    "count": 30
+   },
+   {
+    "key": "sports-movies-music",
+    "name": "Sports, Movies & Music",
+    "count": 30
+   },
+   {
+    "key": "india-everyday",
+    "name": "India & Everyday World",
+    "count": 30
+   }
+  ]
+ },
+ {
+  "slug": "gk-5",
+  "name": "General Knowledge 5",
+  "group": "more",
+  "tagline": "150 easy-to-medium questions",
+  "count": 150,
+  "difficulty": {
+   "easy": 75,
+   "medium": 75
+  },
+  "rounds": [
+   {
+    "key": "maths",
+    "name": "Maths",
+    "count": 30
+   },
+   {
+    "key": "science",
+    "name": "Science",
+    "count": 30
+   },
+   {
+    "key": "history-geography",
+    "name": "History & Geography",
+    "count": 30
+   },
+   {
+    "key": "sports-movies-music",
+    "name": "Sports, Movies & Music",
+    "count": 30
+   },
+   {
+    "key": "india-everyday",
+    "name": "India & Everyday World",
+    "count": 30
+   }
+  ]
+ },
+ {
+  "slug": "hollywood",
+  "name": "Hollywood Quiz",
+  "group": "more",
+  "tagline": "150 easy-to-medium questions · classics to latest",
+  "count": 150,
+  "difficulty": {
+   "easy": 75,
+   "medium": 75
+  },
+  "rounds": [
+   {
+    "key": "movies-directors",
+    "name": "Movies & Directors",
+    "count": 30
+   },
+   {
+    "key": "actors-characters",
+    "name": "Actors & Characters",
+    "count": 30
+   },
+   {
+    "key": "quotes-scenes",
+    "name": "Quotes & Scenes",
+    "count": 30
+   },
+   {
+    "key": "franchises-sequels",
+    "name": "Franchises & Sequels",
+    "count": 30
+   },
+   {
+    "key": "music-awards-boxoffice",
+    "name": "Music, Awards & Box Office",
+    "count": 30
+   }
+  ]
+ }
+]
