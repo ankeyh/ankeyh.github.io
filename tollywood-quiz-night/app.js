@@ -503,3 +503,14 @@ $('startBtn').addEventListener('click', startGame);
 $('rematchBtn').addEventListener('click', startGame);
 
 loadHome();
+
+$('shareBtn').addEventListener('click', async () => {
+  const shareData = { title: 'Tollywood Quiz Night', text: 'Party quiz night — Tollywood, GK and Hollywood questions for team battles. Play free:', url: location.href.split('?')[0] };
+  if (navigator.share) { try { await navigator.share(shareData); } catch (e) {} }
+  else {
+    try { await navigator.clipboard.writeText(shareData.text + ' ' + shareData.url); $('shareBtn').textContent = 'Link copied!'; }
+    catch (e) { prompt('Copy this link:', shareData.url); }
+    setTimeout(() => { $('shareBtn').textContent = 'Share'; }, 2000);
+  }
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

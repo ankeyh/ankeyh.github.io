@@ -1,0 +1,1 @@
+{"background_color": "#1a1233", "description": "Party quiz: Tollywood, General Knowledge and Hollywood questions for team game nights.", "display": "standalone", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}], "name": "Tollywood Quiz Night", "scope": "./", "short_name": "Quiz Night", "start_url": "./", "theme_color": "#1a1233"}

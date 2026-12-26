@@ -12,12 +12,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=4">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1233">
+<link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 
 <header class="topbar">
   <button class="brand" id="brandBtn">🎬 Tollywood Quiz Night</button>
-  <button class="ghost-btn" id="howBtn">How to play</button>
+  <span><button class="ghost-btn" id="shareBtn">Share</button> <button class="ghost-btn" id="howBtn">How to play</button></span>
 </header>
 
 <!-- HOME -->
@@ -64,6 +67,7 @@
 
   <footer>
     <p>Made for family gatherings, house parties and community events. Free to play — share it with your gang.</p>
+    <p><a href="privacy.html" style="color:var(--muted)">Privacy policy</a></p>
   </footer>
 </main>
 
