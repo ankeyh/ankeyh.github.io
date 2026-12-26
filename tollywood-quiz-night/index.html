@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tollywood Quiz Night — Party Quiz for Two Teams</title>
-<meta name="description" content="1,700 verified party quiz questions: 4 Tollywood decks, 5 General Knowledge decks and a Hollywood deck. Two teams, one host, 30-second timer, jackpots and steals. Free to play at your next gathering.">
+<meta name="description" content="1,700 verified party quiz questions: Tollywood, General Knowledge and Hollywood. Set up your own game — categories, difficulty, teams, timer — or pick a ready deck. Free to play at your next gathering.">
 <meta property="og:title" content="Tollywood Quiz Night">
-<meta property="og:description" content="Two teams. One host. 1,700 verified questions — Tollywood, General Knowledge and Hollywood decks. Play free at your next gathering.">
+<meta property="og:description" content="Set up your own quiz: Tollywood, GK and Hollywood questions, 2–4 teams, timer, jackpots and steals. 1,700 verified questions, free to play.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,17 +24,28 @@
 <main id="view-home" class="view">
   <section class="hero">
     <h1>Tollywood<br>Quiz Night</h1>
-    <p class="hero-sub">Two teams. One host. <strong>1,700 verified questions.</strong><br>
-    30-second timer, hidden jackpots, steals — made for Telugu gatherings.</p>
+    <p class="hero-sub">Set up your own game from <strong>1,700 verified questions</strong> —<br>
+    Tollywood, General Knowledge and Hollywood, mixed your way.</p>
     <div class="hero-stats">
-      <div><span class="stat-num">4</span><span class="stat-label">Tollywood decks</span></div>
       <div><span class="stat-num">900</span><span class="stat-label">Tollywood questions</span></div>
-      <div><span class="stat-num">6</span><span class="stat-label">GK + Hollywood decks</span></div>
+      <div><span class="stat-num">650</span><span class="stat-label">General Knowledge</span></div>
+      <div><span class="stat-num">150</span><span class="stat-label">Hollywood</span></div>
     </div>
   </section>
 
   <section class="deck-section">
-    <h2>🎥 Tollywood decks</h2>
+    <button class="custom-card" id="customBtn">
+      <span class="custom-emoji">🎛️</span>
+      <span class="custom-text">
+        <strong>Custom game</strong>
+        <small>Pick categories, rounds, difficulty, number of questions, teams and timer. Fresh mix every time.</small>
+      </span>
+      <span class="custom-arrow">→</span>
+    </button>
+  </section>
+
+  <section class="deck-section">
+    <h2>🎥 Ready-made Tollywood decks</h2>
     <div class="deck-grid" id="tollywoodGrid"></div>
   </section>
 
@@ -46,10 +57,11 @@
   <section class="how" id="how">
     <h2>How to play</h2>
     <ol>
-      <li><strong>Split into two teams</strong> and pick a host. The host holds the phone or laptop — everyone else just shouts answers.</li>
+      <li><strong>Set up your game</strong> — categories, rounds, difficulty, how many questions, 2–4 teams, timer. Or pick a ready-made deck.</li>
+      <li><strong>Split into teams</strong> and pick a host. The host holds the phone or laptop — everyone else just shouts answers.</li>
       <li><strong>Teams take turns.</strong> Easy = 10 points, Medium = 20, Hard = 30. Wrong answer costs half the points.</li>
-      <li><strong>30 seconds</strong> per question (you can switch the timer off). Time out and the other team gets a blind steal.</li>
-      <li><strong>Steals:</strong> if a team gets it wrong, the other team can steal for half points. A failed steal is free.</li>
+      <li><strong>Timer</strong> per question (configurable, can be off). Time out and another team gets a blind steal.</li>
+      <li><strong>Steals:</strong> if a team gets it wrong, another team can steal for half points. A failed steal is free.</li>
       <li><strong>Jackpots:</strong> 1 in 10 questions is secretly worth double — points and penalty. You only find out when it opens.</li>
       <li>The host taps <strong>Reveal answer</strong>, then marks <strong>Correct</strong> or <strong>Wrong</strong>. Every answer links its source, so no arguments.</li>
     </ol>
@@ -62,38 +74,17 @@
 
 <!-- SETUP -->
 <main id="view-setup" class="view hidden">
-  <button class="back-btn" data-go="home">← All decks</button>
+  <button class="back-btn" data-go="home">← Home</button>
   <h1 id="setupTitle"></h1>
   <p class="setup-tag" id="setupTag"></p>
-
-  <div class="setup-card">
-    <label>Team 1 name <input id="team1Name" type="text" value="Team 1" maxlength="24"></label>
-    <label>Team 2 name <input id="team2Name" type="text" value="Team 2" maxlength="24"></label>
-  </div>
-
-  <div class="setup-card">
-    <h3>Rounds</h3>
-    <div id="roundToggles"></div>
-  </div>
-
-  <div class="setup-card toggles">
-    <label class="switch-row"><span>⏱️ 30-second timer</span>
-      <input type="checkbox" id="timerToggle" checked><span class="switch"></span></label>
-    <label class="switch-row"><span>🔀 Shuffle questions</span>
-      <input type="checkbox" id="shuffleToggle" checked><span class="switch"></span></label>
-  </div>
-
+  <div id="setupBody"></div>
   <button class="big-btn" id="startBtn">Start game</button>
   <p class="setup-count" id="setupCount"></p>
 </main>
 
 <!-- GAME -->
 <main id="view-game" class="view hidden">
-  <div class="scoreboard">
-    <div class="team-score" id="scoreA"><span class="team-name"></span><span class="team-points">0</span></div>
-    <div class="game-meta"><span id="qProgress"></span><span id="deckName"></span></div>
-    <div class="team-score" id="scoreB"><span class="team-name"></span><span class="team-points">0</span></div>
-  </div>
+  <div class="scoreboard" id="scoreboard"></div>
   <div class="timer-bar-wrap" id="timerWrap"><div class="timer-bar" id="timerBar"></div><span id="timerText">30</span></div>
 
   <div class="question-card">
@@ -103,7 +94,6 @@
       <span class="tag jackpot-tag hidden" id="qJackpot">⭐ JACKPOT ×2</span>
     </div>
     <p class="turn-line" id="turnLine"></p>
-    <img id="qImage" class="q-image hidden" alt="Movie still — name the film">
     <p class="q-text" id="qText"></p>
 
     <div id="peekBox" class="peek hidden"></div>
@@ -136,7 +126,7 @@
     <div id="roundBreakdown"></div>
     <div class="winner-actions">
       <button class="big-btn" id="rematchBtn">Rematch</button>
-      <button class="ghost-btn" data-go="home">All decks</button>
+      <button class="ghost-btn" data-go="home">Home</button>
     </div>
   </div>
 </main>
