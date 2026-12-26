@@ -236,3 +236,16 @@ footer { text-align: center; color: var(--muted); margin-top: 44px; font-size: 1
   .scoreboard .team-score { flex: 1 1 40%; }
   .game-meta { order: 5; flex-basis: 100%; flex-direction: row; gap: 10px; }
 }
+
+/* v2.1: bigger custom CTA, tighter hero */
+.hero { padding: 36px 20px 8px; }
+.hero h1 { font-size: clamp(56px, 11vw, 104px); }
+.custom-card {
+  padding: 30px 32px; border-radius: 26px;
+  background: linear-gradient(135deg, #6d3fd4, #4a2f7a 55%, var(--card2));
+  box-shadow: 0 14px 40px rgba(109, 63, 212, .35);
+}
+.custom-emoji { font-size: 56px; }
+.custom-text strong { font-size: 30px; }
+.custom-text small { font-size: 16px; color: #d9d2f2; }
+.custom-arrow { font-size: 38px; }
