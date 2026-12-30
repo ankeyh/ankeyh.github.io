@@ -5,12 +5,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const BASE_POINTS = { easy: 10, medium: 20, hard: 30 };
 const DIFF_LABEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const CATEGORIES = {
-  tollywood: { name: '🎥 Tollywood', rounds: ['cast', 'unscramble', 'song-dialogue', 'plot', 'trivia'] },
+  tollywood: { name: '🎥 Tollywood', rounds: ['cast', 'unscramble', 'song-dialogue', 'dialogue', 'plot', 'trivia'] },
   gk: { name: '🌍 General Knowledge', rounds: ['maths', 'science', 'science-nature', 'history-geography', 'sports-movies-music', 'india-everyday'] },
   hollywood: { name: '🍿 Hollywood', rounds: ['movies-directors', 'actors-characters', 'quotes-scenes', 'franchises-sequels', 'music-awards-boxoffice'] },
 };
 const ROUND_NAMES = {
   'cast': 'Cast', 'unscramble': 'Unscramble', 'song-dialogue': 'Song & Dialogue',
+  'dialogue': 'Famous Dialogues',
   'plot': 'Plot', 'trivia': 'Trivia', 'maths': 'Maths', 'science': 'Science',
   'science-nature': 'Science & Nature', 'history-geography': 'History & Geography',
   'sports-movies-music': 'Sports, Movies & Music', 'india-everyday': 'India & Everyday World',
