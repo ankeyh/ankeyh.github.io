@@ -249,3 +249,15 @@ footer { text-align: center; color: var(--muted); margin-top: 44px; font-size: 1
 .custom-text strong { font-size: 30px; }
 .custom-text small { font-size: 16px; color: #d9d2f2; }
 .custom-arrow { font-size: 38px; }
+
+/* Imposter */
+.imp-card { text-align: center; padding: 28px 18px; background: var(--card, rgba(255,255,255,.05)); border-radius: 18px; margin-top: 18px; }
+.imp-emoji { font-size: 52px; margin: 0 0 8px; }
+.imp-name { font-size: 34px; font-weight: 800; margin: 6px 0; }
+.imp-word { font-size: 38px; font-weight: 800; margin: 14px 0; line-height: 1.2; }
+.imp-red { color: #ff5d5d; }
+.imp-timer { font-size: 44px; font-weight: 800; margin: 16px 0; }
+.imp-vote-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.imp-vote-grid .round-toggle { font-size: 17px; padding: 12px 20px; }
+.imp-scores { max-width: 340px; margin: 18px auto; text-align: left; }
+.imp-score-row { display: flex; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 17px; }

@@ -37,7 +37,7 @@ const game = {
 };
 
 function show(view) {
-  for (const v of ['home', 'setup', 'game', 'winner'])
+  for (const v of ['home', 'setup', 'game', 'winner', 'imposter'])
     $('view-' + v).classList.toggle('hidden', v !== view);
   window.scrollTo(0, 0);
 }
@@ -515,3 +515,204 @@ $('shareBtn').addEventListener('click', async () => {
   }
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- Imposter: Tollywood Edition ---------- */
+let impWords = null;
+const imp = {
+  playerCount: 6, names: [], scores: {}, imposterCount: 1, category: 'mix', hint: true,
+  word: '', wordCat: '', imposters: new Set(), seen: 0, used: new Set(), timerId: null,
+};
+
+async function openImposter() {
+  if (!impWords) impWords = await (await fetch('data/imposter.json')).json();
+  show('imposter');
+  impSetup();
+}
+
+function impSetup() {
+  clearInterval(imp.timerId);
+  $('impBody').innerHTML = `
+  <h1>🕵️ Imposter</h1>
+  <p class="setup-tag">Tollywood edition — everyone gets the same secret word, except the imposter. Give one-word clues, find the faker!</p>
+  <div class="setup-card">
+    <p class="setup-group-label">Players</p>
+    ${chipRow('impCountChips', [3,4,5,6,7,8,9,10,12].map(n => ({ value: String(n), label: String(n) })), new Set([String(imp.playerCount)]), false)}
+    <div class="team-inputs" id="impNames" style="margin-top:14px"></div>
+  </div>
+  <div class="setup-card">
+    <p class="setup-group-label">Secret word</p>
+    ${chipRow('impCatChips', [{value:'movies',label:'🎬 Movies'},{value:'actors',label:'🌟 Actors'},{value:'mix',label:'🎲 Mix'}], new Set([imp.category]), false)}
+    <p class="setup-group-label" style="margin-top:16px">Imposters</p>
+    ${chipRow('impImpChips', [{value:'1',label:'1 imposter'},{value:'2',label:'2 imposters'}], new Set([String(imp.imposterCount)]), false)}
+    <label class="switch-row" style="margin-top:16px"><span>💡 Give imposter a category hint</span>
+      <input type="checkbox" id="impHint" ${imp.hint ? 'checked' : ''}><span class="switch"></span></label>
+  </div>
+  <button class="big-btn" id="impStart">Start round</button>`;
+  const renderNames = () => {
+    $('impNames').innerHTML = Array.from({ length: imp.playerCount }, (_, i) =>
+      `<input type="text" id="impName${i}" value="${esc(imp.names[i] || 'Player ' + (i + 1))}" maxlength="24" aria-label="Player ${i + 1} name">`).join('');
+  };
+  renderNames();
+  const countSet = new Set([String(imp.playerCount)]);
+  bindChips('impCountChips', countSet, false, () => {
+    imp.names = Array.from({ length: imp.playerCount }, (_, i) => $('impName' + i)?.value);
+    imp.playerCount = +[...countSet][0];
+    if (imp.imposterCount >= imp.playerCount) imp.imposterCount = 1;
+    renderNames();
+  });
+  const catSet = new Set([imp.category]);
+  bindChips('impCatChips', catSet, false, () => { imp.category = [...catSet][0]; });
+  const impSet = new Set([String(imp.imposterCount)]);
+  bindChips('impImpChips', impSet, false, () => { imp.imposterCount = +[...impSet][0]; });
+  $('impHint').addEventListener('change', e => { imp.hint = e.target.checked; });
+  $('impStart').addEventListener('click', () => {
+    imp.names = Array.from({ length: imp.playerCount }, (_, i) => ($('impName' + i).value.trim() || 'Player ' + (i + 1)));
+    impStartRound();
+  });
+}
+
+function impStartRound() {
+  clearInterval(imp.timerId);
+  const cats = imp.category === 'mix' ? ['movies', 'actors'] : [imp.category];
+  let options = cats.flatMap(c => impWords[c].map(w => ({ w, c }))).filter(o => !imp.used.has(o.w));
+  if (!options.length) { imp.used.clear(); options = cats.flatMap(c => impWords[c].map(w => ({ w, c }))); }
+  const pick = options[Math.floor(Math.random() * options.length)];
+  imp.word = pick.w; imp.wordCat = pick.c; imp.used.add(pick.w);
+  imp.imposters = new Set();
+  while (imp.imposters.size < Math.min(imp.imposterCount, imp.playerCount - 1))
+    imp.imposters.add(Math.floor(Math.random() * imp.playerCount));
+  imp.seen = 0;
+  impPass();
+}
+
+function impPass() {
+  const name = imp.names[imp.seen];
+  $('impBody').innerHTML = `
+  <div class="imp-card">
+    <p class="imp-emoji">📱</p>
+    <h2>Pass the phone to</h2>
+    <p class="imp-name">${esc(name)}</p>
+    <p class="setup-tag">Player ${imp.seen + 1} of ${imp.playerCount} — make sure nobody else is looking!</p>
+    <button class="big-btn" id="impShow">I'm ${esc(name)} — show my word</button>
+  </div>`;
+  $('impShow').addEventListener('click', impReveal);
+}
+
+function impReveal() {
+  const isImp = imp.imposters.has(imp.seen);
+  const catLabel = imp.wordCat === 'movies' ? '🎬 Movie' : '🌟 Actor';
+  $('impBody').innerHTML = `
+  <div class="imp-card">
+    ${isImp
+      ? `<p class="imp-emoji">🕵️</p><p class="imp-word imp-red">You are the IMPOSTER!</p>
+         <p class="setup-tag">${imp.hint ? 'Hint: the secret word is a <strong>' + catLabel + '</strong>. ' : ''}Blend in — listen to the clues and fake yours.</p>`
+      : `<p class="setup-tag">Your secret word (${catLabel})</p>
+         <p class="imp-word">${esc(imp.word)}</p>
+         <p class="setup-tag">Give a one-word clue that proves you know it — without giving it away to the imposter.</p>`}
+    <button class="big-btn" id="impHide">${imp.seen + 1 < imp.playerCount ? 'Hide & pass on' : 'Hide — everyone has seen'}</button>
+  </div>`;
+  $('impHide').addEventListener('click', () => {
+    imp.seen++;
+    if (imp.seen < imp.playerCount) impPass(); else impDiscuss();
+  });
+}
+
+function impDiscuss() {
+  const starter = imp.names[Math.floor(Math.random() * imp.playerCount)];
+  $('impBody').innerHTML = `
+  <div class="imp-card">
+    <p class="imp-emoji">💬</p>
+    <h2>Clue time!</h2>
+    <p class="setup-tag"><strong>${esc(starter)}</strong> starts. Go around — each player says <strong>one word</strong> as a clue. Then discuss: whose clue sounds fake?</p>
+    <p class="imp-timer" id="impTimer">3:00</p>
+    <div class="actions">
+      <button class="ghost-btn" id="impTimerBtn">▶ Start 3-min timer</button>
+      <button class="big-btn" id="impVoteBtn">🗳️ Vote now</button>
+    </div>
+  </div>`;
+  let left = 180;
+  $('impTimerBtn').addEventListener('click', () => {
+    clearInterval(imp.timerId);
+    imp.timerId = setInterval(() => {
+      left--;
+      if (left <= 0) { clearInterval(imp.timerId); $('impTimer').textContent = "⏰ Time's up — vote!"; return; }
+      $('impTimer').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    }, 1000);
+    $('impTimerBtn').textContent = 'Timer running…';
+  });
+  $('impVoteBtn').addEventListener('click', impVote);
+}
+
+function impVote() {
+  clearInterval(imp.timerId);
+  $('impBody').innerHTML = `
+  <div class="imp-card">
+    <p class="imp-emoji">🗳️</p>
+    <h2>Who is the imposter?</h2>
+    <p class="setup-tag">Tap the player the group accuses.</p>
+    <div class="imp-vote-grid">
+      ${imp.names.map((n, i) => `<button class="round-toggle" data-i="${i}">${esc(n)}</button>`).join('')}
+    </div>
+    <button class="ghost-btn" id="impSkipVote" style="margin-top:16px">Reveal without voting</button>
+  </div>`;
+  $('impBody').querySelectorAll('.imp-vote-grid button').forEach(b =>
+    b.addEventListener('click', () => impResult(+b.dataset.i)));
+  $('impSkipVote').addEventListener('click', () => impResult(-1));
+}
+
+function impAward(caught, guessRight) {
+  imp.names.forEach((n, i) => {
+    if (imp.scores[n] === undefined) imp.scores[n] = 0;
+    if (imp.imposters.has(i)) { if (!caught || guessRight) imp.scores[n] += 2; }
+    else if (caught && !guessRight) imp.scores[n] += 1;
+  });
+}
+
+function impResult(accused) {
+  const impNames = [...imp.imposters].map(i => imp.names[i]).join(' & ');
+  const caught = accused >= 0 && imp.imposters.has(accused);
+  if (caught) {
+    $('impBody').innerHTML = `
+    <div class="imp-card">
+      <p class="imp-emoji">🎉</p>
+      <h2>Caught! ${esc(imp.names[accused])} was the imposter.</h2>
+      <p class="setup-tag">Last chance, imposter — say the secret word out loud. Did they get it?</p>
+      <div class="actions">
+        <button class="big-btn" id="impGuessYes">✓ Guessed it</button>
+        <button class="big-btn" id="impGuessNo">✗ Wrong guess</button>
+      </div>
+    </div>`;
+    $('impGuessYes').addEventListener('click', () => { impAward(true, true); impEnd(true, true, impNames); });
+    $('impGuessNo').addEventListener('click', () => { impAward(true, false); impEnd(true, false, impNames); });
+  } else {
+    impAward(false, false);
+    impEnd(false, false, impNames, accused);
+  }
+}
+
+function impEnd(caught, guessRight, impNames, accused = -1) {
+  const headline = caught
+    ? (guessRight ? '🕵️ Imposter caught — but guessed the word!' : '🏆 Group wins! Imposter caught.')
+    : (accused >= 0 ? `😈 ${esc(imp.names[accused])} was innocent — imposter escapes!` : '🕵️ The imposter was…');
+  const board = imp.names.map(n => [n, imp.scores[n] || 0]).sort((a, b) => b[1] - a[1]);
+  $('impBody').innerHTML = `
+  <div class="imp-card">
+    <h2>${headline}</h2>
+    <p class="setup-tag">Imposter: <strong>${esc(impNames)}</strong></p>
+    <p class="setup-tag">Secret word (${imp.wordCat === 'movies' ? '🎬 Movie' : '🌟 Actor'})</p>
+    <p class="imp-word">${esc(imp.word)}</p>
+    <div class="imp-scores">
+      ${board.map(([n, s]) => `<div class="imp-score-row"><span>${esc(n)}</span><strong>${s}</strong></div>`).join('')}
+    </div>
+    <div class="actions">
+      <button class="big-btn" id="impAgain">▶ Next round</button>
+      <button class="ghost-btn" id="impSetupBtn">Change setup</button>
+      <button class="ghost-btn" data-go="home">Home</button>
+    </div>
+  </div>`;
+  $('impAgain').addEventListener('click', impStartRound);
+  $('impSetupBtn').addEventListener('click', impSetup);
+  $('impBody').querySelector('[data-go="home"]').addEventListener('click', () => show('home'));
+}
+
+$('imposterBtn').addEventListener('click', openImposter);

@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1a1233">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -43,6 +43,17 @@
   </section>
 
   <section class="deck-section">
+    <button class="custom-card" id="imposterBtn">
+      <span class="custom-emoji">🕵️</span>
+      <span class="custom-text">
+        <strong>Imposter: Tollywood Edition</strong>
+        <small>Everyone gets the same secret movie or actor — except one faker. One-word clues, then vote out the imposter. 3–12 players, one phone.</small>
+      </span>
+      <span class="custom-arrow">→</span>
+    </button>
+  </section>
+
+  <section class="deck-section">
     <h2>🎥 Ready-made Tollywood decks</h2>
     <div class="deck-grid" id="tollywoodGrid"></div>
   </section>
@@ -62,6 +73,7 @@
       <li><strong>Steals:</strong> if a team gets it wrong, another team can steal for half points. A failed steal is free.</li>
       <li><strong>Jackpots:</strong> 1 in 10 questions is secretly worth double — points and penalty. You only find out when it opens.</li>
       <li>The host taps <strong>Reveal answer</strong>, then marks <strong>Correct</strong> or <strong>Wrong</strong>. Every answer links its source, so no arguments.</li>
+      <li><strong>🕵️ Imposter:</strong> pass one phone around — everyone secretly sees the same Tollywood movie or actor, except the imposter. One-word clues each, then vote. Caught imposter gets one guess at the word.</li>
     </ol>
   </section>
 
@@ -130,7 +142,13 @@
   </div>
 </main>
 
-<script src="app.js?v=5"></script>
+<!-- IMPOSTER -->
+<main id="view-imposter" class="view hidden">
+  <button class="back-btn" data-go="home">← Home</button>
+  <div id="impBody"></div>
+</main>
+
+<script src="app.js?v=6"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5cf5dcd6fbd8478ba00dcab65ba5b969"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
