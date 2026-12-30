@@ -141,7 +141,7 @@ function bindCommon() {
 async function openCustom() {
   setup.mode = 'custom'; setup.preset = null;
   if (setup.count === 'all') setup.count = 30;
-  $('setupTitle').textContent = '🎛️ Custom game';
+  $('setupTitle').textContent = '🎛️ Custom Trivia';
   $('setupTag').textContent = 'Mix categories, rounds and difficulty your way.';
   await loadPool();
   const roundCounts = {};
@@ -226,7 +226,7 @@ async function startGame() {
   game.timerSec = setup.timerSec;
   game.roundScores = {};
   game.history = [];
-  game.label = setup.mode === 'preset' ? setup.preset.name : 'Custom game';
+  game.label = setup.mode === 'preset' ? setup.preset.name : 'Custom Trivia';
   show('game');
   renderQuestion();
 }
